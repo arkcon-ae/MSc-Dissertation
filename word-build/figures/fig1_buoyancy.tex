@@ -1,0 +1,18 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{siunitx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \draw[rounded corners=28pt, fill=blue!6, thick] (-3.2,-0.9) rectangle (3.2,0.9);
+    \node at (0,0.15) {\small Helium envelope, volume $V$};
+    \node at (0,-0.45) {\small $\rho_{He}\approx\SI{0.169}{\kg\per\cubic\metre}$};
+    \draw[-{Latex[length=4mm]},very thick,blue!60!black] (-1.6,0.9) -- (-1.6,2.4)
+        node[midway,right]{\small $B=\rho_{air} g V$};
+    \draw[-{Latex[length=4mm]},very thick,red!70!black] (1.6,-0.9) -- (1.6,-2.4)
+        node[midway,right]{\small $W=m_{sys}\, g$};
+    \node[gray] at (0,2.6) {\small ambient air, $\rho_{air}=\SI{1.225}{\kg\per\cubic\metre}$ (ISA sea level)};
+    \node[align=center] at (0,-3.1)
+        {\small Static equilibrium when $B=W$; net lift $L_{net}=(\rho_{air}-\rho_{He})V$.};
+\end{tikzpicture}
+\end{document}

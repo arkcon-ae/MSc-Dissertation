@@ -1,0 +1,349 @@
+\chapter{Literature Review}
+\label{ch:literature}
+
+\section{Introduction and Scope of the Review}
+\label{sec:lit-intro}
+
+This chapter critically examines the body of knowledge on which the project
+builds, with the deliberate aim of moving from a broad understanding of airship
+engineering towards the narrow, well-defined gap that the dissertation addresses.
+The review is organised thematically rather than chronologically. It first
+establishes how structural analysis of airships has been conducted and how the
+finite-element method (FEA) became the dominant tool (Section~\ref{sec:lit-fea});
+it then treats envelope geometry, configuration and the buoyancy scaling law that
+makes miniaturisation difficult (Section~\ref{sec:lit-geom}); it surveys the
+lightweight materials that make a foam exoskeleton plausible
+(Section~\ref{sec:lit-materials}); it considers multi-lobed and hybrid geometries
+(Section~\ref{sec:lit-hybrid}) and the propulsion, avionics and control context
+(Section~\ref{sec:lit-control}). Attention then turns to the four preceding
+University of Manchester (UoM) projects that form the immediate lineage of this
+work (Section~\ref{sec:lit-uom}). Finally, Section~\ref{sec:lit-gap} synthesises
+the evidence and states the knowledge gap, and Section~\ref{sec:lit-summary}
+summarises. A timeline of the principal sources is given in
+Figure~\ref{fig:timeline}, and the published literature and the UoM lineage are
+summarised in Tables~\ref{tab:litsummary} and~\ref{tab:uomsummary} respectively.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=1.02cm,y=1cm]
+        % timeline axis
+        \draw[-{Latex[length=3mm]},thick] (0,0) -- (13.6,0);
+        \foreach \x/\yr in {0.4/2009, 2.0/2010, 3.6/2012, 6.0/2019, 8.2/2020, 9.8/2023, 11.4/2024, 12.6/2025}{
+            \draw (\x,0.12) -- (\x,-0.12);
+            \node[below,font=\scriptsize] at (\x,-0.14) {\yr};
+        }
+        % published (above)
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (0.4,0.2) {Liao \&\\Pasternak};
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (2.0,0.9) {Yu \& Lv};
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (3.6,0.2) {Stockbridge\\et al.};
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (6.0,0.9) {Hunt et al.};
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (11.4,0.2) {Singh};
+        \node[above,font=\scriptsize,align=center,blue!45!black] at (12.6,0.9) {Liu et al.};
+        % UoM (below)
+        \node[below,font=\scriptsize,align=center,green!35!black] at (6.0,-0.7) {Oyadiji\\(geometry)};
+        \node[below,font=\scriptsize,align=center,green!35!black] at (8.2,-0.7) {Prieto \&\\Jimenez};
+        \node[below,font=\scriptsize,align=center,green!35!black] at (9.8,-0.7) {Watson \&\\Zytkowiak};
+        \node[below,font=\scriptsize,align=center,green!35!black] at (12.6,-1.7) {Alamleh \&\\Gadekar};
+        \node[blue!45!black,font=\scriptsize,anchor=west] at (0.2,1.9) {\textbf{Published literature (above the axis)}};
+        \node[green!35!black,font=\scriptsize,anchor=west] at (0.2,-1.7) {\textbf{UoM lineage (below the axis)}};
+    \end{tikzpicture}
+    \caption[Timeline of the principal sources]{Timeline of the principal sources
+    reviewed. Published airship literature (blue, above the axis) provides the
+    theoretical and methodological foundation; the University of Manchester
+    lineage (green, below) provides the direct design precedents that this project
+    continues.}
+    \label{fig:timeline}
+\end{figure}
+
+\section{Structural Research and Finite-Element Methods in Airship Design}
+\label{sec:lit-fea}
+
+The most authoritative starting point is the review by \citet{liao2009}, which
+surveys structural research and development across rigid, semi-rigid and non-rigid
+hulls and remains the closest structural precedent to the present exoskeleton
+study. Its principal value is in framing the airship structural problem as a
+trade between shape retention and mass: rigid frameworks buy size and
+load-carrying capability at a heavy mass penalty, while non-rigid envelopes are
+light but structurally limited. \citeauthor{liao2009} also document the migration
+of airship structural analysis from analytical and empirical methods towards
+numerical simulation. The limitation of the review, from the perspective of this
+project, is that it is concentrated on full-scale vehicles; the mass penalties it
+describes are precisely those that become \emph{dominant} at mini scale, yet the
+small-vehicle regime is not its focus. The review therefore motivates, but does
+not itself resolve, the mini-airship structural question.
+
+\citet{stockbridge2012} extend this picture with an explicit emphasis on the
+enabling role of modern computational tools, reviewing developments in design,
+structures, dynamics and energy systems. Their central and directly relevant
+observation is that maturing CAD, CAE and FEA capability has made simulation-led
+airship redesign feasible in a way that was not possible during the technology's
+first era. This claim is methodologically foundational for the present work: it
+legitimises a design process in which competing structural configurations are
+first discriminated \emph{in silico} before any material is committed. A critical
+reading, however, notes that \citeauthor{stockbridge2012} survey the availability
+of these tools rather than demonstrate a controlled comparative study using them;
+the gap between ``tools now exist'' and ``tools have been used to compare
+like-for-like mini-airship frames'' is exactly the space this dissertation
+occupies. Taken together, \citet{liao2009} and \citet{stockbridge2012} establish
+both the structural trade-off and the FEA-led methodology that Chapter~1's
+objectives O2 and O4 operationalise.
+
+\section{Envelope Geometry, Configuration and the Buoyancy Scaling Law}
+\label{sec:lit-geom}
+
+Configuration studies of high-altitude long-endurance (HALE) airships by
+\citet{yu2010} contribute a systems-level understanding of the couplings between
+envelope volume, power and payload. Although their vehicles are stratospheric and
+solar-powered---\citeauthor{yu2010} find, for instance, that the required
+solar-array area becomes infeasible when it must exceed roughly half of the
+envelope surface at high latitude---their underlying finding transfers directly to
+the mini scale: the power--volume--payload balance is a binding constraint for any
+airship, and volume is the currency in which lift is bought. This reinforces the
+project's decision to treat the mass budget (Objective~3) as a first-class design
+constraint rather than an afterthought.
+
+The scaling behaviour itself is articulated most clearly by \citet{hunt2019} in
+the context of jet-stream cargo transport. They observe that lift scales with
+displaced volume, so that a tenfold increase in linear dimension produces
+approximately a thousandfold increase in lift---the cubic (``square--cube'')
+scaling law. For large airships this is a powerful advantage; for the mini airship
+it is the core difficulty, because the lift budget collapses far faster than the
+frame mass as the vehicle is scaled down. Figure~\ref{fig:scaling} plots this
+relationship and makes explicit why structural efficiency, rather than absolute
+strength, is the governing requirement at the scale considered here. The value of
+\citet{hunt2019} to this project is thus conceptual rather than quantitative: it
+supplies the scaling argument that underlies the problem statement of
+Section~\ref{sec:problem}, even though its application domain (kilometre-scale
+hydrogen cargo airships) is far removed from a \SI{6}{\metre} helium vehicle.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.78\textwidth, height=0.36\textwidth,
+        xlabel={Relative linear size $s$ (envelope length ratio)},
+        ylabel={Relative buoyant lift $\propto s^{3}$},
+        xmin=1, xmax=10, ymin=0, ymax=1050,
+        grid=both, grid style={gray!18},
+        label style={font=\small}, tick label style={font=\footnotesize},
+        legend style={font=\footnotesize, at={(0.03,0.97)}, anchor=north west}]
+        \addplot[thick, blue!60!black, domain=1:10, samples=60]{x^3};
+        \addlegendentry{lift $\sim s^{3}$ (volume)}
+        \addplot[thick, red!60!black, dashed, domain=1:10, samples=60]{x};
+        \addlegendentry{frame length $\sim s^{1}$}
+        \addplot[thick, orange!80!black, dotted, domain=1:10, samples=60]{x^2};
+        \addlegendentry{envelope area $\sim s^{2}$}
+    \end{axis}
+    \end{tikzpicture}
+    \caption[The cubic buoyancy scaling law]{The cubic buoyancy scaling law after
+    \citet{hunt2019}: lift grows with the cube of linear size while structural
+    length and envelope area grow more slowly. Reading the curves in reverse, at
+    small $s$ the lift budget diminishes far faster than the structure that must be
+    supported, which is why structural mass efficiency dominates mini-airship
+    design.}
+    \label{fig:scaling}
+\end{figure}
+
+The specific envelope geometry adopted by the UoM programme is the NACA~6322
+aerofoil truncated at 70\% chord, defined by \citet{oyadiji2019} (see
+Figure~\ref{fig:naca6322}). The rationale, as recorded in that internal
+specification, is that truncation maximises the internal gas
+volume-to-surface-area ratio: removing the slender, low-volume trailing region
+retains most of the enclosed volume while shortening the surface that must be
+covered and, in an exoskeleton, framed. \citet{oyadiji2019} further tabulate five
+candidate sizes from \enquote{small} (\SI{3750}{\milli\metre}) to
+\enquote{extra-large} (\SI{5500}{\milli\metre}) with the corresponding maximum
+chord thickness set at 22\% of the full aerofoil length. A critical observation is
+that this specification fixes the \emph{geometry} but deliberately leaves the
+\emph{structural realisation}---the number of ribs and spars, whether members are
+solid or hollow, and the material---open. It is exactly these open variables that
+the present project resolves, which is why \citet{oyadiji2019} is treated here not
+as background but as the geometric baseline for Objective~1.
+
+\section{Materials and Construction for Lightweight LTA Structures}
+\label{sec:lit-materials}
+
+The most recent comprehensive survey, by \citet{liu2025}, reviews advances in
+airship structure, propulsion and aerodynamics together, and is the primary source
+informing the project's material and propulsion choices. Its relevance is twofold.
+First, it catalogues the shift towards lightweight materials as the principal lever
+for improving airship structural efficiency---precisely the lever that a foam
+exoskeleton pulls. Second, by treating propulsion in the same frame as structure,
+it supports the project's integrated approach in which motor-mount provision is a
+structural design variable rather than a later addition. The breadth of
+\citet{liu2025} is also its limitation for present purposes: as a review spanning
+the whole field, it does not evaluate any single small-scale foam structure in
+detail, leaving the quantitative stiffness-to-weight case for XPS foam to be made
+by the material-selection and FEA work of this project (Objectives~2 and~4).
+
+This gap is partially filled by the immediately preceding UoM study of
+\citet{alamleh2025}, which validated the high stiffness-to-weight ratio of
+foamboard sandwich structures through tensile, compressive and flexural testing.
+That result is important because it provides experimental evidence---rather than
+mere assertion---that foam construction can meet a structural requirement at low
+mass. However, \citeauthor{alamleh2025} explicitly report that the durability of
+\emph{adhesive joints} between foam members remains unresolved, echoing a failure
+theme that runs through the entire UoM lineage
+(Section~\ref{sec:lit-uom}). Materials selection for this project therefore begins
+from a favourable but incomplete evidence base: the bulk material is credible,
+but the joints---where stress concentrates---are the outstanding risk, a point
+that directly shapes the FEA load cases and the case for purpose-built joints.
+
+\section{Multi-lobed and Hybrid Geometries}
+\label{sec:lit-hybrid}
+
+\citet{singh2024} reviews revolutionary multi-lobed hybrid airship designs that
+depart from the conventional single-ellipsoid hull, combining buoyant and
+aerodynamic (wing-like) lift. The direct relevance of this work is that it
+legitimises geometries composed of multiple lateral lobes and, by extension,
+motivates the comparison at the heart of this project between two- and
+three-cross-section frames: a multi-lobed or multi-section body distributes both
+volume and structural support differently from a single tube, with consequences for
+stiffness that are not obvious a priori. \citet{singh2024} is, however, a
+conceptual and review-level treatment of large hybrid vehicles; it does not provide
+the mini-scale structural data needed to choose between competing rib
+configurations. Its contribution is therefore to justify the \emph{question}
+(how many cross-sections?) that the project's FEA answers, rather than to supply
+the answer.
+
+\section{Propulsion, Avionics and Autonomous Control}
+\label{sec:lit-control}
+
+Although the present report concentrates on structure, the reviewed literature
+frames the propulsion and control context in which the structure must operate.
+\citet{liu2025} survey propulsion advances relevant to the selection of brushless
+electric motors and the layout of thrusters, while \citet{yu2010} underline that
+energy and power provisioning cannot be separated from configuration. For a mini
+airship, the practical implication is that motors and their mounts impose local
+loads on the frame---and, as the UoM lineage shows, these mount points are common
+failure sites. The autonomous-control requirement (open-source flight-control
+firmware, inertial and barometric sensing, and GPS) is well established for small
+UAVs and transfers to airships with modified control allocation; its principal
+structural demand is, again, secure and stiff attachment of actuators to the
+exoskeleton. This closes the loop between the control objective (O5) and the
+structural objective (O4): a frame that deforms at its motor mounts degrades
+control authority regardless of the sophistication of the avionics.
+
+\section{The University of Manchester Mini-Airship Exoskeleton Programme}
+\label{sec:lit-uom}
+
+The four UoM sources form a single evolving lineage, and reading them in sequence
+reveals a consistent, unresolved failure theme that defines the project's
+opportunity (Table~\ref{tab:uomsummary}). \citet{prieto2020} developed a mini
+airship with an aluminium 6063-T6 exoskeleton, validated by FEA in Abaqus~CAE.
+The frame was structurally adequate but its mass was excessive, forcing a larger
+envelope to recover lift; critically, off-the-shelf ``greenhouse'' connectors
+fractured under load. This is the first appearance of the two coupled problems---
+excess mass and weak joints---that recur throughout the lineage.
+
+\citet{watson2023} responded principally to the manufacturing and assembly
+dimension, identifying two-to-three-hour assembly bottlenecks and, more seriously,
+structural failures caused by manual tube bending; they proposed revised spar
+mechanisms and Betaflight-based avionics. The persistence of joint- and
+member-level failure, now attributed to fabrication method rather than material,
+shows that the problem is not solved by changing metal alloy alone.
+\citet{alamleh2025} then shifted the material paradigm entirely towards foamboard
+sandwich structures, demonstrating a favourable stiffness-to-weight ratio through
+mechanical testing, but---as noted in Section~\ref{sec:lit-materials}---left
+adhesive-joint durability unresolved. Across three generations, therefore, the
+\emph{locus} of failure has consistently been the joints and discrete members,
+even as the material has changed from aluminium to foam. \citet{oyadiji2019}
+supplies the geometric constant that ties the lineage together, fixing the
+NACA~6322 truncated envelope on which all the later structural work is hung.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Summary of the published airship literature]{Summary of the published
+    airship literature reviewed, with each source's contribution and its principal
+    limitation for the present project.}
+    \label{tab:litsummary}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l L{4.5cm} L{4.4cm}@{}}
+        \toprule
+        Source & Year & Contribution to this project & Principal limitation \\
+        \midrule
+        \citet{liao2009}       & 2009 & Structural trade-off; FEA precedent for hulls & Full-scale focus; mini regime not treated \\
+        \citet{yu2010}         & 2010 & Power--volume--payload coupling & Stratospheric, solar-specific vehicles \\
+        \citet{stockbridge2012}& 2012 & Legitimises FEA-led redesign & Surveys tools; no controlled comparison \\
+        \citet{hunt2019}       & 2019 & Cubic buoyancy scaling law & Km-scale hydrogen cargo application \\
+        \citet{singh2024}      & 2024 & Motivates multi-section geometry & Conceptual; no mini-scale data \\
+        \citet{liu2025}        & 2025 & Material \& propulsion advances & Broad review; no single-structure detail \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption[Evolution of the UoM mini-airship exoskeleton work]{Evolution of the
+    University of Manchester mini-airship exoskeleton work, showing the persistent
+    joint/member failure theme that this project targets.}
+    \label{tab:uomsummary}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l L{3.4cm} L{4.9cm}@{}}
+        \toprule
+        Source & Year & Structural approach & Key finding / unresolved issue \\
+        \midrule
+        \citet{oyadiji2019} & 2019 & NACA~6322 @ 70\% geometry & Fixes geometry; leaves structure open \\
+        \citet{prieto2020}  & 2020 & Aluminium 6063-T6, Abaqus FEA & Too heavy; ``greenhouse'' connectors fractured \\
+        \citet{watson2023}  & 2023 & Revised spars; assembly focus & Manual tube bending caused failures \\
+        \citet{alamleh2025} & 2025 & Foamboard sandwich structure & High stiffness/weight; \emph{joints} unresolved \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Synthesis and Identification of the Knowledge Gap}
+\label{sec:lit-gap}
+
+Bringing the strands together produces a coherent argument. The published
+literature establishes that (i) airship structural design is fundamentally a
+shape-retention-versus-mass trade \citep{liao2009}; (ii) this trade is now
+best resolved by FEA-led comparison, because the enabling tools have matured
+\citep{stockbridge2012}; (iii) the cubic scaling law makes structural mass
+efficiency the governing requirement at mini scale \citep{hunt2019,yu2010}; (iv)
+lightweight foam construction is the leading means of achieving that efficiency
+\citep{liu2025}; and (v) multi-section geometries are a legitimate and
+under-explored means of distributing structure and volume \citep{singh2024}. The
+UoM lineage adds a sharply focused empirical lesson: across aluminium and foam
+generations alike, failure has repeatedly localised at the \emph{joints and
+discrete members} rather than being globally distributed
+\citep{prieto2020,watson2023,alamleh2025}, on the fixed NACA~6322 geometry of
+\citet{oyadiji2019}.
+
+What is conspicuously absent from both bodies of work is a \emph{controlled,
+like-for-like structural comparison of competing exoskeleton configurations on
+this geometry}. No published or UoM study evaluates two-cross-section versus
+three-cross-section NACA~6322 XPS-foam exoskeletons under a common,
+representative buoyancy--weight load case using a consistent FEA procedure, with
+material selection justified quantitatively and the whole constrained to a
+\SIrange{15}{20}{\kg} total system mass compatible with UK CAA Category~3
+operation. The knowledge gap is therefore stated as:
+
+\begin{quote}
+\emph{No prior study provides a directly comparable, FEA-based evaluation of two-
+versus three-cross-section NACA~6322 XPS-foam airship exoskeletons that
+simultaneously (a) quantifies the deformation penalty of reduced structure,
+(b) justifies the material selection, and (c) respects a realistic mini-airship
+mass and regulatory budget.}
+\end{quote}
+
+Preliminary analysis undertaken for this project indicates the practical
+significance of closing this gap: a hollow-rib three-cross-section frame of
+\SI{8.32}{\kg} is found to reduce peak structural deformation by approximately
+94\% relative to a two-cross-section baseline (from roughly \SI{54}{\centi\metre}
+to \SI{3.4}{\centi\metre}), while remaining well within the mass budget---with the
+residual stress concentrated, as the UoM lineage would predict, at the curved
+members and motor-mount junctions. These findings, and the CAD, material-selection
+and FEA methodology that produced them, are developed in the chapters that follow.
+
+\section{Summary}
+\label{sec:lit-summary}
+
+This chapter has synthesised the published airship literature and the University of
+Manchester project lineage into a single line of argument leading from the general
+structural trade-off, through the FEA-led methodology and the cubic scaling law,
+to the specific and recurring problem of joint-localised failure in mini-airship
+exoskeletons. It has identified a clear knowledge gap---the absence of a
+controlled FEA comparison of two- versus three-cross-section NACA~6322 XPS-foam
+frames within a realistic mass and regulatory budget---and linked that gap
+explicitly to the aim and objectives set out in Chapter~\ref{ch:introduction}. The
+methodology by which the gap is addressed is presented in the next chapter.

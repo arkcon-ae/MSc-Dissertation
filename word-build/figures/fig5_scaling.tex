@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=13cm, height=6.2cm,
+    xlabel={Relative linear size $s$ (envelope length ratio)},
+    ylabel={Relative buoyant lift $\propto s^{3}$},
+    xmin=1, xmax=10, ymin=0, ymax=1050,
+    grid=both, grid style={gray!18},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    legend style={font=\footnotesize, at={(0.03,0.97)}, anchor=north west}]
+    \addplot[thick, blue!60!black, domain=1:10, samples=60]{x^3};
+    \addlegendentry{lift $\sim s^{3}$ (volume)}
+    \addplot[thick, red!60!black, dashed, domain=1:10, samples=60]{x};
+    \addlegendentry{frame length $\sim s^{1}$}
+    \addplot[thick, orange!80!black, dotted, domain=1:10, samples=60]{x^2};
+    \addlegendentry{envelope area $\sim s^{2}$}
+\end{axis}
+\end{tikzpicture}
+\end{document}
