@@ -1,0 +1,328 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Background and Context}
+\label{sec:background}
+
+An airship is a lighter-than-air (LTA) vehicle that derives the majority of its
+lift not from forward motion, as a fixed-wing aircraft does, but from the static
+buoyancy of a large envelope filled with a gas less dense than the surrounding
+air. The governing principle is that of Archimedes: an immersed body experiences
+an upthrust equal to the weight of the fluid it displaces. For an envelope of
+volume $V$ immersed in air of density $\rho_{air}$ and filled with a lifting gas
+of density $\rho_{gas}$, the net (usable) lift is
+%
+\begin{equation}
+    L_{net} = (\rho_{air}-\rho_{gas})\,V ,
+    \label{eq:netlift}
+\end{equation}
+%
+so that, unlike a heavier-than-air craft, an airship can remain aloft with its
+propulsion switched off. This single property---the decoupling of altitude-keeping
+from power expenditure---is the source of both the enduring appeal of the airship
+and the renewed research interest of the last two decades
+\citep{liao2009,stockbridge2012}. The buoyancy relationship of
+Equation~\eqref{eq:netlift} is illustrated schematically in
+Figure~\ref{fig:buoyancy}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.0]
+        % envelope
+        \draw[rounded corners=28pt, fill=blue!6, thick] (-3.2,-0.9) rectangle (3.2,0.9);
+        \node at (0,0.15) {\small Helium envelope, volume $V$};
+        \node at (0,-0.45) {\small $\rho_{He}\approx\SI{0.169}{\kg\per\cubic\metre}$};
+        % buoyancy arrow up
+        \draw[-{Latex[length=4mm]},very thick,blue!60!black] (-1.6,0.9) -- (-1.6,2.4)
+            node[midway,right]{\small $B=\rho_{air} g V$};
+        % weight arrow down
+        \draw[-{Latex[length=4mm]},very thick,red!70!black] (1.6,-0.9) -- (1.6,-2.4)
+            node[midway,right]{\small $W=m_{sys}\, g$};
+        % ambient air label
+        \node[gray] at (0,2.6) {\small ambient air, $\rho_{air}=\SI{1.225}{\kg\per\cubic\metre}$ (ISA sea level)};
+        % net lift note
+        \node[align=center] at (0,-3.1)
+            {\small Static equilibrium when $B=W$; the net lift available for
+            structure and payload is $L_{net}=(\rho_{air}-\rho_{He})V$.};
+    \end{tikzpicture}
+    \caption[Static buoyancy of an airship envelope]{Free-body representation of
+    the static buoyancy of an airship envelope. Because the buoyant upthrust
+    balances weight without propulsive power, the airship is fundamentally a
+    low-energy loiter platform.}
+    \label{fig:buoyancy}
+\end{figure}
+
+\subsection{The rise, fall and return of the airship}
+\label{ssec:history}
+
+The first ``golden age'' of the airship, roughly 1900--1940, produced
+intercontinental passenger service on rigid vehicles of remarkable scale. That era
+ended abruptly following two disasters that remain emblematic of the technology's
+early risks. On 5~October 1930 the British R101 crashed during its maiden voyage
+to India, killing 48 of the 54 people on board; on 6~May 1937 the German LZ~129
+\textit{Hindenburg} was destroyed at Lakehurst, New Jersey, killing 35 of the 97
+on board. In both cases the lifting gas was hydrogen, which is buoyant and cheap
+but also flammable, and its use was central to the severity of the losses. Public
+confidence collapsed and, with the parallel maturation of the aeroplane,
+large-airship development was effectively abandoned for half a century
+\citep{liao2009}.
+
+The contemporary revival of the airship rests on two developments. First, the
+lifting gas of choice is now helium, which is inert and non-flammable; although
+helium provides slightly less lift per unit volume than hydrogen and is a scarce,
+non-renewable resource, it removes the single failure mode responsible for the
+1930 and 1937 catastrophes. Second, advances in lightweight composite and
+foam materials, brushless electric propulsion, and small autopilot avionics have
+made compact, controllable airships technically and economically feasible
+\citep{stockbridge2012,liu2025}. Modern interest spans stratospheric
+high-altitude long-endurance (HALE) communications platforms
+\citep{yu2010}, sustainable heavy-cargo transport that exploits prevailing winds
+such as the jet stream \citep{hunt2019}, and---at the scale of this
+project---small autonomous airships for persistent, low-noise aerial observation.
+
+\subsection{Airship architectures and the exoskeleton concept}
+\label{ssec:architectures}
+
+Airships are conventionally classified by how the envelope shape is maintained,
+as summarised in Table~\ref{tab:classification} and Figure~\ref{fig:classification}.
+\emph{Non-rigid} airships (blimps) hold their form purely by the internal
+overpressure of the gas; they are light but limited in size and prone to shape
+distortion. \emph{Rigid} airships (of which the R101 and \textit{Hindenburg} were
+examples) carry a full internal metal framework that supports separate gas cells,
+permitting great size at the cost of substantial structural mass. \emph{Semi-rigid}
+airships occupy the middle ground, combining a pressurised envelope with a partial
+keel or frame \citep{liao2009,stockbridge2012}.
+
+The vehicle studied here follows a fourth, less conventional route: an
+\emph{exoskeleton} architecture, in which a lightweight external frame carries the
+structural and propulsion loads while a low-pressure envelope provides the lifting
+volume. This inverts the rigid-airship logic---placing the structure outside the
+gas volume---so that motors, fins and payload can be mounted directly to a stiff
+frame, joints are accessible for assembly and inspection, and the envelope itself
+is relieved of concentrated point loads. The design challenge, developed in
+Section~\ref{sec:problem}, is to realise such a frame at a mass small enough to
+leave a usable lift margin.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Classification of airships by structural principle]{Classification
+    of airships by structural principle, with the exoskeleton concept adopted in
+    this project shown for comparison.}
+    \label{tab:classification}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l L{3.0cm} L{3.4cm} L{4.0cm}@{}}
+        \toprule
+        Type & Shape maintained by & Structural mass & Representative use \\
+        \midrule
+        Non-rigid (blimp) & Internal gas overpressure & Very low & Advertising, small sensors \\
+        Semi-rigid        & Overpressure + partial keel & Low--moderate & Sightseeing, survey \\
+        Rigid             & Full internal framework & High & Historic transatlantic liners \\
+        \textbf{Exoskeleton (this work)} & External lightweight frame + low-pressure envelope & Low (target) & Mini surveillance / mapping \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+        % Non-rigid
+        \begin{scope}[shift={(0,0)}]
+            \draw[rounded corners=16pt, fill=blue!5, thick] (-1.5,-0.55) rectangle (1.5,0.55);
+            \node at (0,-1.05) {Non-rigid};
+            \node at (0,0) {\scriptsize gas only};
+        \end{scope}
+        % Semi-rigid
+        \begin{scope}[shift={(4.2,0)}]
+            \draw[rounded corners=16pt, fill=blue!5, thick] (-1.5,-0.55) rectangle (1.5,0.55);
+            \draw[very thick, orange!80!black] (-1.4,-0.5) -- (1.4,-0.5); % keel
+            \node at (0,-1.05) {Semi-rigid};
+            \node at (0,0.05) {\scriptsize +\,keel};
+        \end{scope}
+        % Rigid
+        \begin{scope}[shift={(8.4,0)}]
+            \draw[rounded corners=16pt, fill=blue!5, thick] (-1.5,-0.55) rectangle (1.5,0.55);
+            \foreach \x in {-1.0,-0.5,0,0.5,1.0}{\draw[gray] (\x,-0.5) -- (\x,0.5);}
+            \foreach \y in {-0.25,0,0.25}{\draw[gray] (-1.45,\y) -- (1.45,\y);}
+            \node at (0,-1.05) {Rigid};
+            \node at (0,0.9) {\scriptsize internal frame};
+        \end{scope}
+        % Exoskeleton
+        \begin{scope}[shift={(12.6,0)}]
+            \draw[rounded corners=16pt, fill=blue!5, thin] (-1.5,-0.55) rectangle (1.5,0.55);
+            \draw[very thick, green!45!black] (-1.65,-0.65) rectangle (1.65,0.65); % external frame
+            \draw[very thick, green!45!black] (-0.9,-0.65)--(-0.9,0.65);
+            \draw[very thick, green!45!black] (0.9,-0.65)--(0.9,0.65);
+            \node at (0,-1.05) {Exoskeleton};
+            \node at (0,1.0) {\scriptsize external frame};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Airship structural architectures]{Airship structural architectures.
+    In the exoskeleton architecture adopted here (right) the load-bearing frame is
+    placed outside a low-pressure envelope, rather than inside it as in a rigid
+    airship.}
+    \label{fig:classification}
+\end{figure}
+
+\section{Problem Statement}
+\label{sec:problem}
+
+The central difficulty of a \emph{mini} airship is one of scaling. Buoyant lift is
+proportional to displaced volume and therefore to the cube of a characteristic
+length, whereas the surface area of the envelope and the length of the structural
+members scale approximately with the square and the first power of that length,
+respectively. \citet{hunt2019} express this compactly as a cubic scaling law---a
+tenfold increase in linear size yields roughly a thousandfold increase in
+lift---which is highly favourable for large cargo airships but works \emph{against}
+the small vehicle. As the airship shrinks, the volume-derived lift budget contracts
+far faster than the mass of the frame required to hold the shape, so that the
+structure can consume the entire lift before any payload, propulsion or avionics
+are added.
+
+This adverse balance has a direct structural consequence that is repeatedly
+observed in practice: designers are driven either towards frames that are too
+heavy (leaving no net lift) or towards frames that are too flexible (deforming
+excessively under the very buoyancy that supports them). Preceding student
+projects at the University of Manchester, reviewed in
+Chapter~\ref{ch:literature}, illustrate both failure modes---an aluminium frame
+that was structurally sound but too massive \citep{prieto2020}, and later frames
+whose \emph{joints} fractured or distorted under load
+\citep{watson2023,alamleh2025}. The problem addressed in this dissertation is
+therefore precisely stated as follows:
+
+\begin{quote}
+\emph{For a mini airship based on a NACA~6322 aerofoil envelope, what
+exoskeleton configuration and material selection minimise structural deformation
+under a representative buoyancy--weight load case, while keeping the total system
+mass low enough (\SIrange{15}{20}{\kg}) to retain a usable net-lift margin and to
+comply with UK Civil Aviation Authority Category~3 limits?}
+\end{quote}
+
+\section{Motivation}
+\label{sec:motivation}
+
+Three considerations motivate the work. First, there is a clear
+\textbf{application pull}: a stable, quiet, long-endurance mini airship is an
+attractive platform for persistent surveillance and terrain mapping, offering
+loiter times that battery-limited multirotor UAVs cannot match because buoyancy,
+not thrust, sustains altitude. A meaningful engineering outcome of the project is
+therefore a comparison of the airship's stability, manoeuvrability and endurance
+against a conventional UAV of similar mass.
+
+Second, there is a \textbf{materials and manufacturing opportunity}. Extruded
+polystyrene (XPS) foam and foamboard offer an exceptionally high
+stiffness-to-weight ratio and are inexpensive, rapidly machinable and readily
+prototyped, making them well suited to an exoskeleton whose overriding constraint
+is mass \citep{liu2025,alamleh2025}. Establishing whether a foam exoskeleton can
+meet the stiffness requirement at an acceptable mass is of value beyond this single
+vehicle, informing lightweight-frame design for LTA systems generally.
+
+Third, there is a \textbf{methodological gap} to close. As detailed in
+Chapter~\ref{ch:literature}, the maturation of accessible CAD and FEA tools now
+permits the kind of comparative, simulation-led structural study that earlier
+airship work could not undertake \citep{stockbridge2012}, yet no prior study has
+applied it to a like-for-like comparison of competing NACA~6322 foam-exoskeleton
+configurations. The project is thus positioned to make a specific, verifiable
+contribution rather than to repeat established design exercises.
+
+\section{Aim and Objectives}
+\label{sec:aims}
+
+The overall \textbf{aim} of the project is:
+
+\begin{quote}
+\emph{To redesign and redevelop a mini hybrid airship with a foamboard
+exoskeleton, and to determine---through coupled CAD, finite-element and analytical
+analysis, followed by fabrication and flight testing---a structural configuration
+that minimises deformation at minimum mass, enabling autonomous surveillance and
+terrain mapping and a fair performance comparison against a conventional UAV of
+similar weight.}
+\end{quote}
+
+The aim carries significance beyond the immediate vehicle: it contributes to the
+wider re-emergence of helium airships as sustainable, low-energy aerial platforms
+(a research and industrial priority), and to the safe integration of small
+autonomous LTA systems within the UK CAA regulatory framework (a policy priority).
+The aim is decomposed into the objectives listed in Table~\ref{tab:objectives},
+each of which is deliberately linked to a specific method and expected outcome so
+that its completion can be tested against the results reported later in the
+dissertation.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Project objectives, methods and expected outcomes]{Project
+    objectives, each mapped to the method by which it is pursued and the outcome
+    against which it will be assessed. The present report addresses Objectives~1
+    and~2 and the analytical basis of Objective~3.}
+    \label{tab:objectives}
+    \small
+    \begin{tabularx}{\textwidth}{@{}c L{5.4cm} L{3.4cm} L{3.4cm}@{}}
+        \toprule
+        \# & Objective & Method & Expected outcome \\
+        \midrule
+        O1 & Develop a validated parametric CAD model of the NACA~6322 truncated envelope and exoskeleton & SolidWorks; \citet{oyadiji2019} geometry & Three comparable configurations \\
+        O2 & Select a structural material meeting the stiffness-to-weight requirement & Ansys~Granta selection & XPS foam justified quantitatively \\
+        O3 & Quantify buoyancy, net lift and mass budget & Analytical ISA model; Eq.~\eqref{eq:netlift} & Net-lift margin at \SIrange{15}{20}{\kg} \\
+        O4 & Compare 2- vs 3-cross-section frames structurally & Ansys static-structural FEA & Configuration with least deformation \\
+        O5 & Size propulsion and avionics for autonomous flight & Thrust/energy budgeting; ArduPilot & Feasible control architecture \\
+        O6 & Fabricate and validate by tethered/free flight; benchmark against a UAV & Prototype build; flight tests & Measured stability/manoeuvrability \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The envelope geometry underpinning Objective~1 is the NACA~6322 aerofoil profile,
+truncated at 70\% of the chord as specified by \citet{oyadiji2019};
+Figure~\ref{fig:naca6322} shows the profile generated from the NACA four-digit
+equations (6\% maximum camber at 30\% chord, 22\% maximum thickness). Truncating
+the slender trailing region maximises the internal gas volume-to-surface-area
+ratio while retaining an aerodynamically clean forebody---a compromise whose
+rationale is examined critically in Chapter~\ref{ch:literature}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.92\textwidth, height=0.34\textwidth,
+        axis equal image, xmin=-0.05, xmax=1.05, ymin=-0.15, ymax=0.25,
+        xlabel={Non-dimensional chord, $x/L_a$}, ylabel={$y/L_a$},
+        xtick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+        ytick={-0.1,0,0.1,0.2}, grid=both, grid style={gray!18},
+        label style={font=\small}, tick label style={font=\footnotesize},
+        legend style={font=\footnotesize, at={(0.98,0.97)}, anchor=north east}]
+        % upper surface
+        \addplot[thick, blue!60!black] coordinates {
+        (0.0000,0.0000) (0.0026,0.0437) (0.0150,0.0640) (0.0294,0.0802) (0.0448,0.0938) (0.0611,0.1058) (0.0779,0.1163) (0.0952,0.1256) (0.1128,0.1338) (0.1308,0.1411) (0.1490,0.1474) (0.1675,0.1529) (0.1861,0.1576) (0.2049,0.1615) (0.2238,0.1646) (0.2428,0.1670) (0.2618,0.1687) (0.2809,0.1697) (0.3000,0.1700) (0.3171,0.1699) (0.3342,0.1694) (0.3513,0.1687) (0.3684,0.1678) (0.3855,0.1666) (0.4026,0.1651) (0.4197,0.1635) (0.4367,0.1616) (0.4538,0.1595) (0.4708,0.1572) (0.4878,0.1547) (0.5047,0.1520) (0.5217,0.1492) (0.5386,0.1462) (0.5555,0.1430) (0.5724,0.1396) (0.5893,0.1361) (0.6061,0.1324) (0.6229,0.1286) (0.6397,0.1246) (0.6565,0.1205) (0.6732,0.1162) (0.6899,0.1118) (0.7065,0.1073) (0.7232,0.1026) (0.7398,0.0978) (0.7563,0.0928) (0.7729,0.0877) (0.7894,0.0825) (0.8058,0.0771) (0.8223,0.0716) (0.8387,0.0660) (0.8550,0.0603) (0.8713,0.0544) (0.8876,0.0483) (0.9039,0.0422) (0.9201,0.0359) (0.9362,0.0294) (0.9523,0.0229) (0.9684,0.0161) (0.9844,0.0093) (1.0004,0.0023)
+        };
+        \addlegendentry{upper surface}
+        % lower surface
+        \addplot[thick, red!60!black] coordinates {
+        (0.0000,0.0000) (0.0307,-0.0307) (0.0516,-0.0388) (0.0706,-0.0435) (0.0885,-0.0464) (0.1056,-0.0484) (0.1221,-0.0496) (0.1382,-0.0504) (0.1539,-0.0509) (0.1692,-0.0511) (0.1843,-0.0511) (0.1992,-0.0511) (0.2139,-0.0509) (0.2285,-0.0507) (0.2429,-0.0505) (0.2572,-0.0503) (0.2715,-0.0502) (0.2858,-0.0501) (0.3000,-0.0500) (0.3162,-0.0500) (0.3324,-0.0497) (0.3487,-0.0494) (0.3649,-0.0489) (0.3811,-0.0483) (0.3974,-0.0476) (0.4137,-0.0468) (0.4299,-0.0459) (0.4462,-0.0450) (0.4626,-0.0440) (0.4789,-0.0429) (0.4953,-0.0418) (0.5116,-0.0407) (0.5280,-0.0395) (0.5445,-0.0383) (0.5609,-0.0370) (0.5774,-0.0358) (0.5939,-0.0345) (0.6104,-0.0331) (0.6269,-0.0318) (0.6435,-0.0305) (0.6601,-0.0291) (0.6768,-0.0278) (0.6935,-0.0264) (0.7102,-0.0251) (0.7269,-0.0237) (0.7437,-0.0224) (0.7605,-0.0210) (0.7773,-0.0197) (0.7942,-0.0183) (0.8111,-0.0170) (0.8280,-0.0157) (0.8450,-0.0143) (0.8620,-0.0130) (0.8790,-0.0117) (0.8961,-0.0103) (0.9133,-0.0090) (0.9305,-0.0077) (0.9477,-0.0063) (0.9649,-0.0050) (0.9823,-0.0036) (0.9996,-0.0023)
+        };
+        \addlegendentry{lower surface}
+        % truncation line at 70% chord
+        \addplot[dashed, thick, black] coordinates {(0.70,-0.10) (0.70,0.20)};
+        \node[anchor=south east, font=\scriptsize] at (axis cs:0.69,0.135) {70\% truncation};
+    \end{axis}
+    \end{tikzpicture}
+    \caption[NACA 6322 aerofoil envelope profile]{The NACA~6322 aerofoil profile
+    (6\% camber at 30\% chord, 22\% thickness) generated from the four-digit
+    series equations. The dashed line marks the 70\%-chord truncation
+    of \citet{oyadiji2019} that defines the mini-airship envelope; the slender
+    trailing region beyond it is removed to maximise the enclosed gas volume per
+    unit length.}
+    \label{fig:naca6322}
+\end{figure}
+
+\section{Report Structure}
+\label{sec:structure}
+
+The remainder of this report is organised as follows. Chapter~\ref{ch:literature}
+presents a critical review of the published airship literature (references
+\citep{liao2009,yu2010,stockbridge2012,hunt2019,singh2024,liu2025}) and of the
+sequence of preceding University of Manchester projects
+\citep{oyadiji2019,prieto2020,watson2023,alamleh2025}, organised around the
+themes of structure and FEA, geometry and buoyancy scaling, materials, and
+control; it closes by articulating the specific knowledge gap that the project
+addresses. Subsequent chapters (not included in the present submission) will
+detail the methodology, the finite-element and buoyancy results, their discussion
+against the aim and objectives, and the conclusions and recommendations for the
+fabrication and flight-test programme.

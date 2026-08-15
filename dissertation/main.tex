@@ -1,0 +1,201 @@
+%==============================================================================
+%  MSc Aerospace Engineering Dissertation
+%  Development of a Mini Airship with Foamboard Exoskeleton
+%  The University of Manchester | Academic Year 2025-2026
+%
+%  Structure/formatting: MSc Dissertation Project Handbook (2025-26, v2) and
+%  "Guidance for the Presentation of Taught Dissertations for UG and PGT".
+%  Department (MACE) mandatory rules applied:
+%    - Font: Arial (approximated here by Helvetica/Nimbus Sans for reproducible
+%      compilation; substitute true Arial in Word/Overleaf if required by the
+%      School Office).
+%    - 11 pt body, 1.5 line spacing, >=2 cm margins, left-justified.
+%    - Harvard (author-date) referencing.
+%    - Word count at the foot of the Contents page.
+%
+%  Compile with:  tectonic -X compile main.tex   (or latexmk -pdf main.tex)
+%==============================================================================
+\documentclass[11pt,a4paper]{report}
+
+% ---- Page geometry (>= 2 cm all round; a little extra for the binding edge) --
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2cm]{geometry}
+
+% ---- Font: Arial substitute (Helvetica / Nimbus Sans) ------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- Line spacing (1.5 for body; single for captions/quotes/refs) -----------
+\usepackage{setspace}
+\onehalfspacing
+
+% ---- Justification: left-justified (ragged right) for accessibility ---------
+\usepackage[document]{ragged2e}
+
+% ---- Maths, symbols, units ---------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol,detect-all}
+
+% ---- Graphics and drawing ----------------------------------------------------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---- Tables ------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\usepackage{enumitem}
+\usepackage[british]{babel}
+\usepackage{csquotes}
+
+% ---- Captions (size 9 per Department style guide) ----------------------------
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+
+% ---- Headings numbering: chapter/section/subsection --------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter}{12pt}{\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---- Header / footer: page number centred at foot ---------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---- Bibliography: Harvard (author-date) via natbib --------------------------
+\usepackage[round,authoryear]{natbib}
+\bibliographystyle{abbrvnat}
+
+% ---- Hyperlinks (load late) --------------------------------------------------
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+
+% ---- Convenience -------------------------------------------------------------
+\newcommand{\wordcount}{\textbf{Word count (main body, Chapters 1--2 as submitted):} approx.\ 4{,}900}
+
+\begin{document}
+
+%==============================================================================
+% TITLE PAGE
+%==============================================================================
+\thispagestyle{empty}
+\pagenumbering{arabic}
+\begin{center}
+    \vspace*{0.4cm}
+    {\Large The University of Manchester}\\[0.2cm]
+    {\normalsize School of Engineering}\\
+    \vspace{1.6cm}
+
+    \rule{\textwidth}{0.4pt}\\[0.5cm]
+    {\huge \bfseries Development of a Mini Airship with a\\[0.25cm]
+    Foamboard Exoskeleton for Surveillance\\[0.25cm] and Terrain Mapping\par}
+    \vspace{0.5cm}
+    \rule{\textwidth}{0.4pt}\\[1.4cm]
+
+    {\large A dissertation submitted to The University of Manchester for the degree of\\[0.35cm]
+    \textbf{Master of Science in Aerospace Engineering}\\[0.35cm]
+    in the Faculty of Science and Engineering\par}
+    \vspace{1.8cm}
+
+    {\large \textbf{Year of submission}\\[0.2cm] 2026\par}
+    \vspace{1.2cm}
+
+    {\large \textbf{Student ID number}\\[0.2cm] 10945252\par}
+    \vspace{1.2cm}
+
+    {\large \textbf{Supervisor}\\[0.2cm] Dr S.\ Olutunde Oyadiji\par}
+    \vspace{1.6cm}
+
+    {\large Department of Mechanical and Aerospace Engineering\par}
+\end{center}
+\clearpage
+
+%==============================================================================
+% CONTENTS
+%==============================================================================
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\vfill
+\noindent\rule{\textwidth}{0.4pt}\\[2pt]
+{\small \wordcount\\
+\textit{(The main body starts at Chapter~1 ``Introduction''. Preliminary pages,
+abstract, references and appendices are excluded from the page limit and word
+count, in accordance with Handbook \S5.5.)}}
+\clearpage
+
+%==============================================================================
+% LIST OF FIGURES / TABLES
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+
+%==============================================================================
+% NOMENCLATURE
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{Nomenclature}
+\chapter*{Nomenclature}
+\input{chapters/nomenclature}
+\clearpage
+
+%==============================================================================
+% ABSTRACT
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+\chapter*{Abstract}
+\input{chapters/abstract}
+\clearpage
+
+%==============================================================================
+% DECLARATION
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{Declaration of Originality}
+\chapter*{Declaration of Originality}
+\input{chapters/declaration}
+\clearpage
+
+%==============================================================================
+% COPYRIGHT STATEMENT
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{Copyright Statement}
+\chapter*{Copyright Statement}
+\input{chapters/copyright}
+\clearpage
+
+%==============================================================================
+% ACKNOWLEDGEMENTS
+%==============================================================================
+\phantomsection\addcontentsline{toc}{chapter}{Acknowledgements}
+\chapter*{Acknowledgements}
+\input{chapters/acknowledgements}
+\clearpage
+
+%==============================================================================
+% MAIN BODY (page-limited content starts here)
+%==============================================================================
+\input{chapters/introduction}
+\input{chapters/litreview}
+
+%==============================================================================
+% REFERENCES
+%==============================================================================
+\begin{singlespace}
+\renewcommand{\bibname}{References}
+\phantomsection\addcontentsline{toc}{chapter}{References}
+\bibliography{refs}
+\end{singlespace}
+
+\end{document}
